@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash Court — two-player fighting game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14101f; font-family: system-ui, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #help {
+    position: fixed; left: 10px; bottom: 10px; z-index: 2; max-width: 420px;
+    background: rgba(10, 8, 20, 0.72); color: #e8e6f4; font-size: 12px;
+    line-height: 1.55; padding: 8px 10px; border-radius: 8px;
+  }
+  #help b { color: #ffd94d; }
+  #toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; gap: 6px; align-items: center; justify-content: center;
+    padding: 8px 10px; pointer-events: none;
+  }
+  #toolbar button {
+    font: 600 13px/1 system-ui, sans-serif; color: #fff;
+    background: #3a2f5a; border: 1px solid #6a5a9a; border-radius: 6px;
+    padding: 8px 12px; cursor: pointer; pointer-events: auto;
+  }
+  #toolbar button:hover { background: #4a3f70; }
+  #toolbar button.active { background: #d6452e; border-color: #ff8a70; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+<div id="toolbar">
+  <button id="btn-cpu">CPU: OFF (2 players)</button>
+  <button id="btn-rematch">Rematch (R)</button>
+  <button id="btn-sound">Sound: ON</button>
+</div>
+<div id="help">
+  <b>CLASH COURT</b> — two fighters, one screen, 60 seconds.<br>
+  <b>P1 Ember the fox:</b> A/D move · W jump · S block · F punch · G kick<br>
+  <b>P2 Frost the hare:</b> ←/→ move · ↑ jump · ↓ block · K punch · L kick<br>
+  Punch is fast and short, kick is slower, longer and heavier. Blocking cuts damage to 1.
+  First to empty the other's health bar — or ahead when the timer hits zero — takes the round.
+</div>
+<script src="game.js"></script>
+</body>
+</html>
